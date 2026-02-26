@@ -1,0 +1,50 @@
+project:
+  seed: 42
+  run_name: "baseline"
+
+data:
+  raw_path: "data/raw/icu_tabular.parquet"     # or .csv
+  id_columns: ["subject_id", "hadm_id", "stay_id"]
+
+target:
+  los_column: "icu_los_hours"
+  los_unit: "hours"
+  prolonged_threshold: 72
+  label_name: "y_prolonged"
+
+split:
+  test_size: 0.20
+  val_size: 0.20
+  stratify: true
+
+features:
+  drop_columns: []
+  add_interactions: true
+  interaction_pairs:
+    - ["avg_heart_rate", "avg_hemoglobin"]
+    - ["avg_respiratory_rate", "avg_wbc"]
+    - ["age", "avg_heart_rate"]
+
+models:
+  logreg:
+    C: 1.0
+    max_iter: 2000
+
+  xgb:
+    n_estimators: 600
+    learning_rate: 0.05
+    max_depth: 4
+    subsample: 0.9
+    colsample_bytree: 0.9
+    reg_lambda: 1.0
+    min_child_weight: 1.0
+
+  lgbm:
+    n_estimators: 1200
+    learning_rate: 0.03
+    num_leaves: 31
+    subsample: 0.9
+    colsample_bytree: 0.9
+
+output:
+  root_dir: "outputs"

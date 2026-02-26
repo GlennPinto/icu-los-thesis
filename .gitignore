@@ -1,0 +1,28 @@
+# Data (DO NOT COMMIT MIMIC extracts or patient-level data)
+data/
+*.csv
+*.parquet
+*.feather
+*.pkl
+*.joblib
+
+# Outputs / artifacts
+outputs/
+runs/
+logs/
+
+# Envs / secrets
+.venv/
+.env
+*.key
+*.pem
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.pyc
